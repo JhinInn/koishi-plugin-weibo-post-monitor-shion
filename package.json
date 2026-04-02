@@ -1,7 +1,7 @@
 {
-  "name": "koishi-plugin-weibo-post-monitor",
-  "description": "微博帖子更新推送插件，用于获取指定微博用户的最新帖子推送到指定群聊，参考代码https://github.com/moehuhu/weibo-monitor",
-  "version": "1.0.3",
+  "name": "koishi-plugin-weibo-post-monitor-shion",
+  "description": "微博帖子更新推送插件，定时拉取指定微博用户最新帖子并推送到群聊，支持控制台扫码登录",
+  "version": "2.0.0",
   "main": "lib/index.js",
   "typings": "lib/index.d.ts",
   "files": [
@@ -9,18 +9,46 @@
     "dist"
   ],
   "license": "MIT",
-  "scripts": {},
+  "scripts": {
+    "build:server": "esbuild src/index.ts --outdir=lib --format=cjs --platform=node --packages=external --sourcemap",
+    "build:types": "tsc",
+    "build:client": "vite build",
+    "build": "npm run build:server && npm run build:types && npm run build:client"
+  },
   "keywords": [
     "chatbot",
     "koishi",
     "plugin"
   ],
-  "devDependencies": {},
+  "koishi": {
+    "description": {
+      "zh": "微博帖子更新推送插件，支持控制台扫码登录"
+    },
+    "service": {
+      "optional": [
+        "console"
+      ]
+    }
+  },
+  "devDependencies": {
+    "@koishijs/client": "^5.11.0",
+    "@koishijs/plugin-console": "^5.30.11",
+    "@vitejs/plugin-vue": "^5.0.0",
+    "esbuild": "^0.25.0",
+    "koishi": "^4.18.11",
+    "typescript": "^5.0.0",
+    "vite": "^6.0.0"
+  },
   "peerDependencies": {
+    "@koishijs/plugin-console": "^5.11.0",
     "koishi": "^4.18.7"
   },
+  "peerDependenciesMeta": {
+    "@koishijs/plugin-console": {
+      "optional": true
+    }
+  },
   "dependencies": {
-    "https": "^1.0.0",
     "axios": "^1.0.0"
   }
 }
