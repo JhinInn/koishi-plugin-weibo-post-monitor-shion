@@ -1,7 +1,7 @@
 {
   "name": "koishi-plugin-weibo-post-monitor-shion",
   "description": "微博帖子更新推送插件，定时拉取指定微博用户最新帖子并推送到群聊，支持控制台扫码登录",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "main": "lib/index.js",
   "typings": "lib/index.d.ts",
   "files": [
@@ -10,7 +10,7 @@
   ],
   "license": "MIT",
   "scripts": {
-    "build:server": "esbuild src/index.ts --outdir=lib --format=cjs --platform=node --packages=external --sourcemap",
+    "build:server": "esbuild src/index.ts --bundle --outdir=lib --format=cjs --platform=node \"--external:koishi\" \"--external:@koishijs/plugin-console\" \"--external:@satorijs/*\" \"--external:axios\" --sourcemap",
     "build:types": "tsc",
     "build:client": "vite build",
     "build": "npm run build:server && npm run build:types && npm run build:client"
